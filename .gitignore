@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+# Project inputs and generated state belong outside the checkout.
+project.json
+!example/project.json
+open.json
+BOARD.md
+.project.lock
+.claims/
+claims/
