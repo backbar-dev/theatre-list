@@ -1,0 +1,25 @@
+name: Offline checks
+on:
+  push:
+    branches: [main, development/prototype]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the offline suite
+        run: python3 -B -m unittest discover -v
+      - name: Render the synthetic example
+        run: |
+          state="$(mktemp -d)"
+          PATH="$PWD/example/bin:$PATH" python3 -B -m theatre_list --project example/project.json --state-dir "$state" refresh
+          python3 -B -m theatre_list --project example/project.json --state-dir "$state" render
+          test -s "$state/BOARD.md"
