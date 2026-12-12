@@ -1,0 +1,43 @@
+{
+  "project_id": "fa67bd56-6fb7-4a6e-88ff-b915c591b80b",
+  "title": "Theatre List example",
+  "repositories": ["example-studio/queue", "example-studio/tools"],
+  "owner_waiting": {"count": 1, "observed": "2030-01-02T10:00:00Z"},
+  "checkpoints": [["Queue rehearsal", "Example coordinator", "Awaiting review", "Recheck the recorded head before review"]],
+  "releases": [["Test floor", "v0.1.0", "2030-01-02T09:00:00Z", "Verified in fixture", "Synthetic observation"]],
+  "capabilities": [["Queue", "aaaaaaaaaa", "Create and order requests"]],
+  "baseline": [
+    {
+      "repository": "example-studio/queue",
+      "number": 1,
+      "state": "open",
+      "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "next": "Keep awaiting dependency review"
+    },
+    {
+      "repository": "example-studio/queue",
+      "number": 3,
+      "state": "open",
+      "head": "cccccccccccccccccccccccccccccccccccccccc",
+      "next": "Check final integration result"
+    }
+  ],
+  "reviews": [
+    {
+      "repository": "example-studio/queue",
+      "number": 1,
+      "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "observed_utc": "2030-01-02T10:00:00Z",
+      "timeline": [
+        {"event": "labeled", "label": "reviewed", "time": "2030-01-01T08:00:00Z"},
+        {"event": "head_ref_force_pushed", "time": "2030-01-02T08:00:00Z"}
+      ],
+      "reviews": [],
+      "mergeable_state": "blocked",
+      "check_results": [
+        ["Old tests", "completed", "failure", "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],
+        ["Current tests", "completed", "timed_out", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "repos/example-studio/queue/pulls?state=open&per_page=100": [
+    [1, "Review queue [rules]", true, ["hold", "reviewed"], "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "2030-01-02T10:00:00Z", "https://github.com/example-studio/queue/pull/1"],
+    [4, "Show change summary", false, [], "dddddddddddddddddddddddddddddddddddddddd", "2030-01-02T11:00:00Z", "https://github.com/example-studio/queue/pull/4"]
+  ],
+  "repos/example-studio/queue/issues?state=open&per_page=100": [
+    [9, "Stale title", "2030-01-01T10:00:00Z", "https://github.com/example-studio/queue/issues/9"],
+    [9, "Improve search", "2030-01-02T10:00:00Z", "https://github.com/example-studio/queue/issues/9"],
+    [9, "Improve search", "2030-01-02T10:00:00Z", "https://github.com/example-studio/queue/issues/9"]
+  ],
+  "repos/example-studio/queue/pulls/3": [
+    ["closed", true, "cccccccccccccccccccccccccccccccccccccccc"]
+  ],
+  "repos/example-studio/tools/pulls?state=open&per_page=100": [
+    [2, "Update tooling", false, ["dependencies"], "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "2030-01-02T10:00:00Z", "https://github.com/example-studio/tools/pull/2"]
+  ],
+  "repos/example-studio/tools/issues?state=open&per_page=100": [
+    [9, "Document tools", "2030-01-02T10:00:00Z", "https://github.com/example-studio/tools/issues/9"]
+  ]
+}
