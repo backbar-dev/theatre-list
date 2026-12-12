@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""Offline fixture for the narrow GitHub CLI calls made by Theatre List."""
+
+import json
+import os
+from pathlib import Path
+import sys
+
+
+def main(args):
+    if args[:3] != ["api", "--method", "GET"] or args[-2] != "--jq":
+        raise SystemExit("Fixture only accepts explicit GET api requests with a selector")
+    paginated = args[3] == "--paginate"
+    endpoint, selector = args[-3], args[-1]
+    if paginated != ("?state=open&per_page=100" in endpoint):
+        raise SystemExit("Fixture pagination mismatch")
+    if "/issues?" in endpoint and "select(.pull_request==null)" not in selector:
+        raise SystemExit("Fixture expected exclusion of pull requests from issues")
+    responses = json.loads((Path(__file__).resolve().parents[1] / "github-responses.json").read_text())
+    scenario = os.environ.get("THEATRE_LIST_FIXTURE", "")
+    if scenario == "all_pull_reads_fail" and "/pulls?" in endpoint:
+        raise SystemExit(1)
+    if scenario == "issue_read_fails" and endpoint.startswith("repos/example-studio/tools/issues"):
+        raise SystemExit(1)
+    if endpoint not in responses:
+        raise SystemExit("Endpoint absent from offline fixture")
+    for row in responses[endpoint]:
+        print(json.dumps(row))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
