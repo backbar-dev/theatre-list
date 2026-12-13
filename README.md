@@ -2,6 +2,8 @@
 
 Theatre List is a provisional local engineering board. It gathers GitHub PR and issue metadata for selected repositories and renders it next to project evidence and local task claims. It runs with Python 3.11 or later on macOS and Linux. A real refresh also needs an authenticated `gh` CLI.
 
+Read the [Backbar engineering handbook](https://github.com/backbar-dev/engineering) for the shared workflow. With [Induction](https://github.com/backbar-dev/cli) installed, run `backbar guide engineering`.
+
 ## Run the synthetic example
 
 From this directory, use the offline GitHub fixture for refresh and the normal renderer for the board.
